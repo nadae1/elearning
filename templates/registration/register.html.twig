@@ -1,0 +1,207 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Create Account{% endblock %}
+
+{% block body %}
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+        
+        <!-- LEFT SIDE: FORM -->
+        <div class="auth-form">
+            
+            <h1>Create Account</h1>
+            <p class="subtitle">Welcome! Please enter your details to create your account.</p>
+
+            {{ form_start(registrationForm) }}
+
+                <div class="input-group">
+                    {{ form_label(registrationForm.firstName) }}
+                    {{ form_widget(registrationForm.firstName) }}
+                </div>
+
+                <div class="input-group">
+                    {{ form_label(registrationForm.lastName) }}
+                    {{ form_widget(registrationForm.lastName) }}
+                </div>
+
+                <div class="input-group">
+                    {{ form_label(registrationForm.email) }}
+                    {{ form_widget(registrationForm.email) }}
+                </div>
+
+                <div class="input-group">
+                    <label>Register as:</label>
+                    <div class="role-box">
+                        {{ form_widget(registrationForm.userType) }}
+                    </div>
+                </div>
+
+                <!-- Student field -->
+                <div id="student-fields" class="input-group dynamic-field" style="display:none;">
+                    {{ form_label(registrationForm.level) }}
+                    {{ form_widget(registrationForm.level) }}
+                </div>
+
+                <!-- Teacher field -->
+                <div id="teacher-fields" class="input-group dynamic-field" style="display:none;">
+                    {{ form_label(registrationForm.speciality) }}
+                    {{ form_widget(registrationForm.speciality) }}
+                </div>
+
+                <div class="input-group">
+                    {{ form_label(registrationForm.plainPassword) }}
+                    {{ form_widget(registrationForm.plainPassword) }}
+                </div>
+
+                <label class="checkbox-container">
+                    {{ form_widget(registrationForm.agreeTerms) }}
+                    <span>I agree to the terms and conditions</span>
+                </label>
+
+                <button type="submit" class="auth-btn">Create Account</button>
+
+            {{ form_end(registrationForm) }}
+
+            <p class="switch">
+                Already have an account?
+                <a href="{{ path('app_login') }}">Login here</a>
+            </p>
+        </div>
+
+        <!-- RIGHT SIDE: Illustration -->
+        <div class="auth-illustration">
+            <img src="/assets/background/register.png" alt="">
+        </div>
+    </div>
+</div>
+
+<style>
+/* OUTER WRAPPER */
+.auth-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem 0;
+}
+
+/* CARD */
+.auth-card {
+    display: flex;
+    width: 900px;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+}
+
+/* LEFT SIDE FORM */
+.auth-form {
+    flex: 1;
+    padding: 3rem;
+}
+
+.auth-form h1 {
+    font-size: 2rem;
+    color: #2A4373;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    color: gray;
+    margin-bottom: 2rem;
+}
+
+/* INPUTS */
+.input-group {
+    margin-bottom: 1.3rem;
+}
+
+input, select {
+    width: 100%;
+    padding: 0.8rem;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+}
+
+.role-box {
+    margin-top: 0.4rem;
+    padding: 0.6rem;
+    background: #eef3ff;
+    border-radius: 8px;
+}
+
+/* CHECKBOX */
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 1.5rem;
+}
+
+/* BUTTON */
+.auth-btn {
+    width: 100%;
+    padding: 0.9rem;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #4a6cf7, #3756d6);
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.auth-btn:hover {
+    opacity: 0.9;
+}
+
+/* RIGHT SIDE ILLUSTRATION */
+.auth-illustration {
+    flex: 1;
+    background: #e8f0ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-illustration img {
+    width: 90%;
+}
+
+/* SWITCH TEXT */
+.switch {
+    text-align: center;
+    margin-top: 1rem;
+}
+.switch a {
+    color: #3756d6;
+    text-decoration: none;
+}
+.switch a:hover {
+    text-decoration: underline;
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const studentFields = document.getElementById("student-fields");
+    const teacherFields = document.getElementById("teacher-fields");
+
+    function toggle() {
+        const val = document.querySelector('input[name="registration_form[userType]"]:checked')?.value;
+
+        studentFields.style.display = val === "student" ? "block" : "none";
+        teacherFields.style.display = val === "teacher" ? "block" : "none";
+    }
+
+    document.querySelectorAll('input[name="registration_form[userType]"]').forEach(el => {
+        el.addEventListener("change", toggle);
+    });
+
+    toggle(); // On load
+});
+</script>
+
+{% endblock %}

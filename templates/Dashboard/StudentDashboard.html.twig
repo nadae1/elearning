@@ -1,0 +1,54 @@
+
+
+
+{% block body %}
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+        }
+
+        .navbar {
+            width: 100%;
+            background: #2c3e50;
+            padding: 15px 0;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 10;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 600;
+            padding: 10px 15px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            background: #1abc9c;
+        }
+
+        .content {
+            padding: 100px 30px;
+        }
+    </style>
+
+    <div class="navbar">
+        <a href="/student/courses">Courses</a>
+        <a href="/student/modules">Modules</a>
+        <a href="/student/account">Account</a>
+        <a href="/student/quiz">Quiz</a>
+        <a href="/student/notes">Notes</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+
+{% endblock %}

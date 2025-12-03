@@ -1,0 +1,99 @@
+{% block body %}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+    <style>
+        .hero {
+            background: linear-gradient(to right, #4e73df, #224abe);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+        .service-icon {
+            font-size: 40px;
+            color: #4e73df;
+        }
+        footer {
+            background: #1f1f1f;
+            color: #ccc;
+            padding: 25px;
+            margin-top: 50px;
+        }
+    </style>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1 class="display-4 fw-bold">Bienvenue sur la Plateforme E-Learning</h1>
+        <p class="lead mt-3">Apprenez, progressez et développez vos compétences grâce à une plateforme moderne et intuitive.</p>
+
+        <div class="mt-4">
+            <a href="/register" class="btn btn-light btn-lg me-2">S'inscrire</a>
+            <a href="/login" class="btn btn-outline-light btn-lg">Se connecter</a>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="container my-5">
+        <h2 class="text-center mb-4">Nos Services</h2>
+        <div class="row text-center">
+            <div class="col-md-4 mb-4">
+                <div class="service-icon mb-2">💻</div>
+                <h5>Cours en ligne</h5>
+                <p>Accédez à des centaines de modules interactifs, vidéos et activités.</p>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="service-icon mb-2">📊</div>
+                <h5>Suivi & Évaluation</h5>
+                <p>Tests, quiz, examens en ligne et statistiques d’apprentissage.</p>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="service-icon mb-2">🧑‍🏫</div>
+                <h5>Encadrement</h5>
+                <p>Interaction avec des formateurs certifiés et expérimentés.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Procédures -->
+    <section class="container my-5">
+        <h2 class="text-center mb-4">Procédure d'Utilisation</h2>
+        <ul class="list-group">
+            <li class="list-group-item">1️⃣ Créer un compte étudiant, administrateur ou instructeur</li>
+            <li class="list-group-item">2️⃣ Se connecter à la plateforme</li>
+            <li class="list-group-item">3️⃣ Accéder au tableau de bord correspondant à votre rôle</li>
+            <li class="list-group-item">4️⃣ Suivre les cours, télécharger les ressources et passer les tests</li>
+            <li class="list-group-item">5️⃣ Consulter les notes et le feedback</li>
+        </ul>
+    </section>
+
+    <!-- Partenaires -->
+    <section class="container my-5">
+        <h2 class="text-center mb-4">Nos Partenaires</h2>
+
+        <div class="row text-center">
+            <div class="col-md-3 mb-3">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/4/4f/Cisco_logo.svg" width="120">
+                <p class="mt-2">Cisco Networking Academy</p>
+            </div>
+            <div class="col-md-3 mb-3">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg" width="120">
+                <p class="mt-2">AWS Educate</p>
+            </div>
+            <div class="col-md-3 mb-3">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" width="120">
+                <p class="mt-2">Google Learning</p>
+            </div>
+            <div class="col-md-3 mb-3">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" width="120">
+                <p class="mt-2">Microsoft Learn</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center">
+        <p>© 2025 E-Learning Platform · Tous droits réservés</p>
+    </footer>
+
+{% endblock %}

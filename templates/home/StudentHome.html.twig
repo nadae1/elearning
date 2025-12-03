@@ -1,0 +1,92 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('css/student.css') }}">
+{% endblock %}
+
+{% block body %}
+
+    {# include the static dashboard (no controller) #}
+    {% include 'Dashboard/StudentDashboard.html.twig' %}
+
+    <main class="student-main container">
+        <section class="student-intro">
+            <h2>Bienvenue, étudiant</h2>
+            <p>Accédez rapidement à vos cours en cours, offres, certifications et tâches à venir.</p>
+        </section>
+
+        <section class="student-courses">
+            <div class="section-header">
+                <h3>Mes cours en progression</h3>
+                <input type="search" placeholder="Rechercher un cours..." />
+            </div>
+
+            <div class="courses-grid">
+                <article class="course-card">
+                    <img src="/mnt/data/341b4232-026f-4c61-8813-43fb2e0c158e.png" alt="Network Security">
+                    <div class="course-meta">
+                        <span class="badge">INTERMEDIATE</span>
+                        <h4>Network Security</h4>
+                        <p>Learn to protect networks, ensure their integrity and prevent intrusions.</p>
+                        <div class="course-footer">📅 Oct 2025 – May 2026</div>
+                    </div>
+                </article>
+
+                <article class="course-card">
+                    <img src="https://i.imgur.com/4VYbG8n.jpg" alt="CCNA">
+                    <div class="course-meta">
+                        <span class="badge">INTERMEDIATE</span>
+                        <h4>CCNA: Enterprise Networking</h4>
+                        <p>Routing, switching, automation & security.</p>
+                        <div class="course-footer">📅 Sep 2025 – Mar 2026</div>
+                    </div>
+                </article>
+
+                <article class="course-card">
+                    <img src="https://i.imgur.com/bT4g6QG.jpg" alt="CyberOps">
+                    <div class="course-meta">
+                        <span class="badge">INTERMEDIATE</span>
+                        <h4>CyberOps Associate</h4>
+                        <p>Detect, analyze and mitigate cybersecurity threats.</p>
+                        <div class="course-footer">📅 Oct 2025 – May 2026</div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="offers">
+            <h3>Offres & promotions</h3>
+            <ul>
+                <li>🎁 3 cours gratuits pour les nouveaux inscrits</li>
+                <li>🔥 -30% sur les cours de programmation (fin du mois)</li>
+                <li>💼 Pack Starter — 1 mois illimité</li>
+            </ul>
+        </section>
+
+        <aside class="student-sidebar">
+            <div class="widget card">
+                <h4>Dernières réalisations</h4>
+                <ul>
+                    <li>✔ CCNA : Network Basics</li>
+                    <li>✔ CyberOps – Badge Threat Detection</li>
+                </ul>
+            </div>
+
+            <div class="widget card">
+                <h4>Tâches à venir</h4>
+                <ul>
+                    <li>Network Security Quiz — Due 15 Mar 2026</li>
+                    <li>CCNA Assignment — Due 20 Mar 2026</li>
+                </ul>
+            </div>
+        </aside>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2025 E-Learning Platform — Tous droits réservés</p>
+        </div>
+    </footer>
+
+{% endblock %}

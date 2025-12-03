@@ -1,5 +1,16 @@
-import { startStimulusApp } from '@symfony/stimulus-bundle';
+// assets/stimulus_bootstrap.js
+import { Application } from '@hotwired/stimulus';
+import 'bootstrap';
 
-const app = startStimulusApp();
-// register any custom, 3rd party controllers here
-// app.register('some_controller_name', SomeImportedController);
+// démarre Stimulus
+const application = Application.start();
+
+// automatiquement enregistre tous les contrôleurs du dossier controllers
+const context = require.context('./controllers', true, /\.js$/);
+context.keys().forEach((key) => {
+    const controller = context(key).default;
+    const name = key.replace(/^\.\/(.*)\.js$/, '$1');
+    application.register(name, controller);
+});
+
+export { application };

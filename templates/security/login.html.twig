@@ -1,0 +1,112 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Login{% endblock %}
+
+{% block body %}
+<div class="card">
+    <div class="form-side">
+        <h2>Login</h2>
+        <form method="post" action="{{ path('app_login') }}">
+            
+            {# Display login error if exists #}
+            {% if error %}
+                <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+            {% endif %}
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="_username" 
+                    value="{{ last_username }}" 
+                    required 
+                    autofocus
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    name="_password" 
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" name="_remember_me"> Remember me
+                </label>
+            </div>
+
+            <button type="submit">Login</button>
+
+            <p class="text-center">
+                Don't have an account? <a href="{{ path('app_register') }}">Register here</a>
+            </p>
+        </form>
+    </div>
+
+    <div class="illustration"></div>
+</div>
+
+<style>
+.card {
+    display: flex;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    max-width: 800px;
+    margin: 2rem auto;
+}
+
+.form-side {
+    flex: 1;
+    padding: 2rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+input[type="email"], input[type="password"] {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button[type="submit"] {
+    padding: 0.7rem 1.5rem;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button[type="submit"]:hover {
+    background-color: #0056b3;
+}
+
+.illustration {
+    flex: 1;
+    background: url('/assets/background/register.png') center/cover no-repeat;
+}
+
+.alert {
+    padding: 0.5rem 1rem;
+    background-color: #f8d7da;
+    color: #721c24;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+}
+</style>
+{% endblock %}
+
+
+
+
+
