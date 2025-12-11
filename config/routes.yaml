@@ -12,8 +12,6 @@ dashboard:
     path: /dashboard
     controller: App\Controller\DashboardController::index
 
-
-
 admin_home:
     path: /admin/home
     controller: Symfony\Bundle\FrameworkBundle\Controller\TemplateController

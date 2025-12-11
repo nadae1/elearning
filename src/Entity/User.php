@@ -6,6 +6,10 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
+use App\Entity\Course;
+
 
 #[ORM\Entity]
 #[ORM\Table(name: "user")]
@@ -28,7 +32,7 @@ abstract class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(type: "integer")]
     protected ?int $id = null;
 
-    
+
     #[ORM\Column(type: "string", length: 180, unique: true)]
     protected ?string $email = null;
 
@@ -47,6 +51,16 @@ abstract class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column(type: "boolean")]
     protected bool $isVerified = false;
+
+    #[ORM\OneToMany(mappedBy: 'createdBy', targetEntity: Course::class)]
+    protected Collection $coursesCreated;
+
+    public function __construct()
+{
+    $this->coursesCreated = new ArrayCollection();
+}
+
+
 
     // --- getters & setters ---
     public function getId(): ?int
@@ -122,4 +136,33 @@ abstract class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->isVerified = $isVerified;
         return $this;
     }
+
+
+    /**
+ * @return Collection<int, Course>
+ */
+public function getCoursesCreated(): Collection
+{
+    return $this->coursesCreated;
+}
+
+public function addCourseCreated(Course $course): static
+{
+    if (!$this->coursesCreated->contains($course)) {
+        $this->coursesCreated->add($course);
+        $course->setCreatedBy($this);
+    }
+    return $this;
+}
+
+public function removeCourseCreated(Course $course): static
+{
+    if ($this->coursesCreated->removeElement($course)) {
+        if ($course->getCreatedBy() === $this) {
+            $course->setCreatedBy(null);
+        }
+    }
+    return $this;
+}
+
 }

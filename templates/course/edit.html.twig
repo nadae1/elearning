@@ -1,0 +1,34 @@
+
+
+{% block title %}{{ course is defined ? 'Edit Course' : 'New Course' }}{% endblock %}
+
+{% block body %}
+<div class="course-form-wrapper">
+    <h1>{{ course is defined ? 'Edit Course' : 'Create New Course' }}</h1>
+
+    {{ form_start(form) }}
+        <div class="input-group">
+            {{ form_label(form.title) }}
+            {{ form_widget(form.title) }}
+        </div>
+        <div class="input-group">
+            {{ form_label(form.description) }}
+            {{ form_widget(form.description) }}
+        </div>
+        <button type="submit" class="btn btn-primary">{{ course is defined ? 'Update' : 'Create' }}</button>
+    {{ form_end(form) }}
+
+    <a href="{{ path('course_index') }}" class="btn btn-secondary mt-3">Back to courses</a>
+</div>
+
+<style>
+.course-form-wrapper { max-width: 600px; margin: 2rem auto; padding: 2rem; background: white; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+.input-group { margin-bottom: 1rem; }
+input, textarea { width: 100%; padding: 0.5rem; border-radius: 5px; border: 1px solid #ddd; }
+textarea { resize: vertical; }
+.btn { padding: 0.5rem 1rem; border-radius: 5px; text-decoration: none; color: white; }
+.btn-primary { background: linear-gradient(135deg,#4a6cf7,#3756d6); }
+.btn-secondary { background: #6c757d; }
+.mt-3 { margin-top: 1rem; }
+</style>
+{% endblock %}

@@ -1,112 +1,142 @@
-{% extends 'base.html.twig' %}
-
-{% block title %}Login{% endblock %}
-
 {% block body %}
-<div class="card">
-    <div class="form-side">
-        <h2>Login</h2>
-        <form method="post" action="{{ path('app_login') }}">
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+        
+        <!-- LEFT SIDE: FORM -->
+        <div class="auth-form">
             
-            {# Display login error if exists #}
+            <h1>Login</h1>
+            <p class="subtitle">Welcome back! Please enter your credentials to log in.</p>
+
             {% if error %}
-                <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+                <div class="error">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
             {% endif %}
 
-            <div class="form-group">
-                <label for="email">Email</label>
-                <input 
-                    type="email" 
-                    id="email" 
-                    name="_username" 
-                    value="{{ last_username }}" 
-                    required 
-                    autofocus
-                >
-            </div>
+            <form method="post" action="{{ path('app_login') }}">
 
-            <div class="form-group">
-                <label for="password">Password</label>
-                <input 
-                    type="password" 
-                    id="password" 
-                    name="_password" 
-                    required
-                >
-            </div>
+                <div class="input-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" value="{{ last_username }}" required>
+                </div>
 
-            <div class="form-group">
-                <label class="checkbox-label">
-                    <input type="checkbox" name="_remember_me"> Remember me
-                </label>
-            </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
 
-            <button type="submit">Login</button>
+                <!-- CSRF token -->
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
 
-            <p class="text-center">
-                Don't have an account? <a href="{{ path('app_register') }}">Register here</a>
+                <button type="submit" class="auth-btn">Login</button>
+
+            </form>
+
+            <p class="switch">
+                Don't have an account?
+                <a href="{{ path('app_register') }}">Create one here</a>
             </p>
-        </form>
-    </div>
+        </div>
 
-    <div class="illustration"></div>
+       
+
+    </div>
 </div>
 
 <style>
-.card {
+/* OUTER WRAPPER */
+.auth-wrapper {
     display: flex;
-    border: 1px solid #ddd;
-    border-radius: 10px;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem 0;
+}
+
+/* CARD */
+.auth-card {
+    display: flex;
+    width: 500px;
+    background: white;
+    border-radius: 20px;
     overflow: hidden;
-    max-width: 800px;
-    margin: 2rem auto;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
 }
 
-.form-side {
+/* LEFT SIDE FORM */
+.auth-form {
     flex: 1;
-    padding: 2rem;
+    padding: 3rem;
 }
 
-.form-group {
-    margin-bottom: 1rem;
+.auth-form h1 {
+    font-size: 2rem;
+    color: #2A4373;
+    margin-bottom: 0.5rem;
 }
 
-input[type="email"], input[type="password"] {
+.subtitle {
+    color: gray;
+    margin-bottom: 2rem;
+}
+
+.input-group {
+    margin-bottom: 1.3rem;
+}
+
+input {
     width: 100%;
-    padding: 0.6rem;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+    padding: 0.8rem;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
 }
 
-button[type="submit"] {
-    padding: 0.7rem 1.5rem;
-    background-color: #007bff;
-    color: #fff;
+.auth-btn {
+    width: 100%;
+    padding: 0.9rem;
     border: none;
-    border-radius: 5px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #4a6cf7, #3756d6);
+    color: white;
+    font-size: 1rem;
     cursor: pointer;
+    transition: 0.2s;
 }
 
-button[type="submit"]:hover {
-    background-color: #0056b3;
+.auth-btn:hover {
+    opacity: 0.9;
 }
 
-.illustration {
+/* RIGHT SIDE ILLUSTRATION */
+.auth-illustration {
     flex: 1;
-    background: url('/assets/background/register.png') center/cover no-repeat;
+    background: #e8f0ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+/*
+.auth-illustration img {
+    width: 90%;
+}
+*/
+.switch {
+    text-align: center;
+    margin-top: 1rem;
+}
+.switch a {
+    color: #3756d6;
+    text-decoration: none;
+}
+.switch a:hover {
+    text-decoration: underline;
 }
 
-.alert {
-    padding: 0.5rem 1rem;
-    background-color: #f8d7da;
-    color: #721c24;
-    border-radius: 5px;
+/* ERROR MESSAGE */
+.error {
+    color: #e74c3c;
     margin-bottom: 1rem;
 }
 </style>
+
 {% endblock %}
-
-
-
-
-

@@ -1,0 +1,28 @@
+{% block title %}{{ course.title }}{% endblock %}
+
+{% block body %}
+<div class="course-detail">
+    <h1>{{ course.title }}</h1>
+    <p>{{ course.description }}</p>
+    <p>Created by: {{ course.createdBy.firstName }} {{ course.createdBy.lastName }}</p>
+
+    {% if app.user is defined and app.user instanceof('App\\Entity\\Student') %}
+        {% if course.students.contains(app.user) %}
+            <p class="enrolled">You are already enrolled</p>
+        {% else %}
+            <a href="{{ path('course_enroll', {'id': course.id}) }}" class="btn btn-primary">Enroll</a>
+        {% endif %}
+    {% endif %}
+
+    <a href="{{ path('course_index') }}" class="btn btn-secondary">Back to courses</a>
+</div>
+
+<style>
+.course-detail { padding: 2rem; background: white; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+.course-detail h1 { font-size: 2rem; margin-bottom: 1rem; }
+.enrolled { color: green; font-weight: bold; margin-top: 1rem; }
+.btn { padding: 0.5rem 1rem; border-radius: 5px; text-decoration: none; color: white; }
+.btn-primary { background: linear-gradient(135deg,#4a6cf7,#3756d6); }
+.btn-secondary { background: #6c757d; }
+</style>
+{% endblock %}

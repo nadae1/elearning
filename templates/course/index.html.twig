@@ -1,0 +1,43 @@
+{% block title %}All Courses{% endblock %}
+
+{% block body %}
+<div class="course-wrapper">
+    <h1>All Courses</h1>
+
+    {% if is_granted('ROLE_TEACHER') or is_granted('ROLE_ADMIN') %}
+        <a href="{{ path('course_new') }}" class="btn btn-primary">Create New Course</a>
+    {% endif %}
+
+    <div class="courses-grid">
+        {% for course in courses %}
+            <div class="course-card">
+                <h2>{{ course.title }}</h2>
+                <p>{{ course.description|length > 100 ? course.description|slice(0,100) ~ '...' : course.description }}</p>
+                <p>Created by: {{ course.createdBy.firstName }} {{ course.createdBy.lastName }}</p>
+                <div class="course-actions">
+                    <a href="{{ path('course_show', {'id': course.id}) }}" class="btn btn-secondary">View</a>
+                    {% if course.createdBy == app.user or is_granted('ROLE_ADMIN') %}
+                        <a href="{{ path('course_edit', {'id': course.id}) }}" class="btn btn-warning">Edit</a>
+                        <a href="{{ path('course_delete', {'id': course.id}) }}" class="btn btn-danger" onclick="return confirm('Are you sure?')">Delete</a>
+                    {% endif %}
+                </div>
+            </div>
+        {% else %}
+            <p>No courses found.</p>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+.course-wrapper { padding: 2rem; }
+.courses-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1rem; }
+.course-card { padding: 1rem; border-radius: 10px; background: white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+.course-card h2 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+.course-actions { margin-top: 1rem; display: flex; gap: 0.5rem; }
+.btn { padding: 0.5rem 1rem; border-radius: 5px; text-decoration: none; color: white; }
+.btn-primary { background: linear-gradient(135deg,#4a6cf7,#3756d6); }
+.btn-secondary { background: #6c757d; }
+.btn-warning { background: #f0ad4e; }
+.btn-danger { background: #d9534f; }
+</style>
+{% endblock %}
