@@ -1,0 +1,39 @@
+{% block body %}
+{% include 'Dashboard/AdminDashboard.html.twig' %}
+
+<h1>Create Course</h1>
+
+{{ form_start(form) }}
+
+<h3>General Information</h3>
+{{ form_row(form.title) }}
+{{ form_row(form.description) }}
+{{ form_row(form.hours) }}
+{{ form_row(form.teacher) }}
+{{ form_row(form.isPublished) }}
+
+<hr>
+
+<h3>Sections</h3>
+{{ form_row(form.sections) }}
+
+<hr>
+
+<h3>Final Quiz</h3>
+{{ form_row(form.finalQuiz) }}
+
+<button class="btn-submit">Create Course</button>
+
+{{ form_end(form) }}
+
+<a href="{{ path('admin_courses') }}">⬅ Back</a>
+
+<style>
+.btn-submit {
+    padding: 10px 20px;
+    background: #16a34a;
+    color: white;
+    border: none;
+}
+</style>
+{% endblock %}

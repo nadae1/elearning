@@ -1,0 +1,19 @@
+{% block body %}
+{% include 'Dashboard/AdminDashboard.html.twig' %}
+
+<h1>Edit Course</h1>
+
+{{ form_start(form) }}
+
+    {{ form_row(form.title) }}
+    {{ form_row(form.description) }}
+    {{ form_row(form.hours) }}
+    {{ form_row(form.teacher) }}
+    {{ form_row(form.isPublished) }}
+
+    <button type="submit">Update</button>
+
+{{ form_end(form) }}
+
+<a href="{{ path('admin_courses') }}">Back</a>
+{% endblock %}

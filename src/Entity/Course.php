@@ -2,63 +2,150 @@
 
 namespace App\Entity;
 
+use App\Repository\CourseRepository;
 use Doctrine\ORM\Mapping as ORM;
+use App\Entity\User;
+use App\Entity\Teacher;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
-use App\Entity\User;
-use App\Entity\Student;
 
-#[ORM\Entity]
-#[ORM\Table(name: "course")]
+#[ORM\Entity(repositoryClass: CourseRepository::class)]
 class Course
 {
+    #[ORM\OneToMany(mappedBy: 'course', targetEntity: Section::class, orphanRemoval: true)]
+private Collection $sections;
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
-    #[ORM\Column(type: "integer")]
+    #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(type: "string", length: 255)]
+    public function __construct()
+{
+    $this->sections = new ArrayCollection();
+}
+
+
+    #[ORM\Column(length: 255)]
     private ?string $title = null;
 
-    #[ORM\Column(type: "text", nullable: true)]
+    #[ORM\Column(type: 'text')]
     private ?string $description = null;
+
+    #[ORM\Column(type: 'integer')]
+    private ?int $hours = null;
+
+    #[ORM\ManyToOne(targetEntity: Teacher::class)]
+    #[ORM\JoinColumn(nullable: true)]
+    private ?Teacher $teacher = null;
 
     #[ORM\ManyToOne(targetEntity: User::class)]
     #[ORM\JoinColumn(nullable: false)]
     private ?User $createdBy = null;
 
-    #[ORM\ManyToMany(targetEntity: Student::class)]
-    #[ORM\JoinTable(name: "course_student")]
-    private Collection $students;
+    #[ORM\Column(type: 'boolean')]
+    private bool $isPublished = false;
 
-    public function __construct()
+    /* ================= GETTERS & SETTERS ================= */
+
+    public function getId(): ?int
     {
-        $this->students = new ArrayCollection();
+        return $this->id;
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getTitle(): ?string { return $this->title; }
-    public function setTitle(string $title): static { $this->title = $title; return $this; }
-
-    public function getDescription(): ?string { return $this->description; }
-    public function setDescription(?string $description): static { $this->description = $description; return $this; }
-
-    public function getCreatedBy(): ?User { return $this->createdBy; }
-    public function setCreatedBy(User $user): static { $this->createdBy = $user; return $this; }
-
-    public function getStudents(): Collection { return $this->students; }
-
-    public function addStudent(Student $student): static
+    public function getTitle(): ?string
     {
-        if (!$this->students->contains($student)) {
-            $this->students->add($student);
+        return $this->title;
+    }
+
+    public function setTitle(string $title): self
+    {
+        $this->title = $title;
+        return $this;
+    }
+
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+
+    public function setDescription(string $description): self
+    {
+        $this->description = $description;
+        return $this;
+    }
+
+    public function getHours(): ?int
+    {
+        return $this->hours;
+    }
+
+    public function setHours(int $hours): self
+    {
+        $this->hours = $hours;
+        return $this;
+    }
+
+    public function getTeacher(): ?Teacher
+    {
+        return $this->teacher;
+    }
+
+    public function setTeacher(?Teacher $teacher): self
+    {
+        $this->teacher = $teacher;
+        return $this;
+    }
+
+    public function getCreatedBy(): ?User
+    {
+        return $this->createdBy;
+    }
+
+    public function setCreatedBy(User $createdBy): self
+    {
+        $this->createdBy = $createdBy;
+        return $this;
+    }
+
+    public function isPublished(): bool
+    {
+        return $this->isPublished;
+    }
+
+    public function setIsPublished(bool $isPublished): self
+    {
+        $this->isPublished = $isPublished;
+        return $this;
+    }
+
+    /**
+ * @return Collection<int, Section>
+ */
+public function getSections(): Collection
+{
+    return $this->sections;
+}
+
+public function addSection(Section $section): self
+{
+    if (!$this->sections->contains($section)) {
+        $this->sections->add($section);
+        $section->setCourse($this);
+    }
+
+    return $this;
+}
+
+public function removeSection(Section $section): self
+{
+    if ($this->sections->removeElement($section)) {
+        if ($section->getCourse() === $this) {
+            $section->setCourse(null);
         }
-        return $this;
     }
 
-    public function removeStudent(Student $student): static
-    {
-        $this->students->removeElement($student);
-        return $this;
-    }
+    return $this;
+}
+
 }

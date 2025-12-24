@@ -13,4 +13,16 @@ class Teacher extends User
 
     public function getSpeciality(): ?string { return $this->speciality; }
     public function setSpeciality(?string $speciality): static { $this->speciality = $speciality; return $this; }
+
+    public function getRoles(): array
+    {
+        // Récupère les rôles par défaut du parent
+        $roles = parent::getRoles(); 
+        
+        // Ajoute automatiquement le rôle spécifique
+        $roles[] = 'ROLE_TEACHER';
+        
+        return array_unique($roles);
+    }
+
 }

@@ -1,0 +1,164 @@
+/* Palette : 
+   - Primaire : #2c3e50 (Bleu foncé)
+   - Secondaire/Accent : #3498db (Bleu vif)
+   - Succès/Bouton : #2ecc71 (Vert)
+   - Arrière-plan : #ecf0f1 (Gris clair) 
+*/
+
+body {
+    background-color: #ecf0f1;
+    font-family: 'Arial', sans-serif;
+    color: #34495e;
+    margin-top: 80px; /* Pour laisser de l'espace au navbar */
+    padding: 20px;
+}
+
+/* --- HEADINGS --- */
+h1 {
+    color: #2c3e50;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+}
+
+/* --- BUTTONS & LINKS (Primary) --- */
+.btn-primary,
+.action-link,
+a.btn-primary,
+button[type="submit"] {
+    display: inline-block;
+    padding: 10px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    margin: 5px 0;
+    border: none;
+    font-size: 14px;
+}
+
+/* Bouton/Lien "Nouveau Course" (Vert succès) */
+.btn-success {
+    background-color: #2ecc71;
+    color: white;
+    margin-bottom: 20px;
+}
+.btn-success:hover {
+    background-color: #27ae60;
+    transform: translateY(-1px);
+}
+
+/* Bouton "Modifier" (Bleu accent) */
+.btn-edit {
+    background-color: #3498db;
+    color: white;
+    margin-right: 5px;
+}
+.btn-edit:hover {
+    background-color: #2980b9;
+}
+
+/* Bouton "Supprimer" (Rouge danger) */
+.btn-delete {
+    background-color: #e74c3c;
+    color: white;
+}
+.btn-delete:hover {
+    background-color: #c0392b;
+}
+
+/* --- TABLE STYLING --- */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.data-table th {
+    background-color: #2c3e50;
+    color: white;
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 13px;
+}
+
+.data-table td {
+    padding: 15px;
+    border-bottom: 1px solid #bdc3c7;
+    font-size: 14px;
+}
+
+.data-table tr:nth-child(even) {
+    background-color: #f8f9fa; /* Ligne alternée */
+}
+
+.data-table tr:hover {
+    background-color: #e8f0fe;
+}
+
+/* --- FORM STYLING --- */
+.form-container {
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Styles pour les champs de formulaire générés par Symfony */
+.form-container label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.form-container input[type="text"],
+.form-container textarea,
+.form-container select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #bdc3c7;
+    border-radius: 4px;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+.form-container input[type="text"]:focus,
+.form-container textarea:focus,
+.form-container select:focus {
+    border-color: #3498db;
+    outline: none;
+}
+
+.form-container button[type="submit"] {
+    background-color: #3498db;
+    color: white;
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 5px;
+}
+.form-container button[type="submit"]:hover {
+    background-color: #2980b9;
+}
+
+.back-link {
+    display: block;
+    margin-top: 20px;
+    text-align: center;
+    color: #3498db;
+    text-decoration: none;
+    font-weight: 500;
+}
+.back-link:hover {
+    text-decoration: underline;
+}

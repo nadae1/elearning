@@ -1,0 +1,144 @@
+{% block body %}
+{% include 'Dashboard/AdminDashboard.html.twig' %}
+
+<style>
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.course-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+}
+
+.card-media {
+    background-color: #3f51b5;
+    height: 150px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.level-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: #4CAF50;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8em;
+    font-weight: bold;
+}
+
+.play-button {
+    font-size: 3em;
+}
+
+.card-content {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+    margin-top: auto;
+}
+
+.card-actions a {
+    margin-left: 10px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.9em;
+}
+
+.edit-btn {
+    border: 1px solid #3f51b5;
+    color: #3f51b5;
+}
+
+.delete-btn {
+    background: #f44336;
+    color: white;
+}
+</style>
+
+<h1>Admin – Courses</h1>
+
+<div class="course-grid">
+{% for course in courses %}
+    <div
+        class="course-card"
+        data-url="{{ path('admin_course_show', { id: course.id }) }}"
+        onclick="goToCourse(this)"
+    >
+        <div class="card-media">
+            <span class="level-tag">{{ course.level|default('INTERMEDIATE') }}</span>
+            <div class="play-button">▶</div>
+        </div>
+
+        <div class="card-content">
+            <h2>{{ course.title }}</h2>
+            <p>
+                {{ course.description|length > 100
+                    ? course.description|slice(0,100) ~ '...'
+                    : course.description
+                }}
+            </p>
+
+            <div class="card-footer">
+                <div>
+                    ⏱ {{ course.hours }} hours
+                </div>
+
+                <div class="card-actions">
+                    <a
+                        href="{{ path('admin_course_edit', { id: course.id }) }}"
+                        class="edit-btn"
+                        onclick="event.stopPropagation()"
+                    >
+                        Edit
+                    </a>
+
+                    <a
+                        href="{{ path('admin_course_delete', { id: course.id }) }}"
+                        class="delete-btn"
+                        onclick="event.stopPropagation()"
+                    >
+                        Delete
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endfor %}
+</div>
+
+<script>
+function goToCourse(card) {
+    window.location.href = card.dataset.url;
+}
+</script>
+
+{% endblock %}

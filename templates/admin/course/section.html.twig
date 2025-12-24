@@ -1,0 +1,10 @@
+
+{% include 'Dashboard/AdminDashboard.html.twig' %}
+<h2>{{ course.title }}</h2>
+<a href="{{ path('admin_section_add',{id:course.id}) }}">➕ Add Section</a>
+
+<ul>
+{% for section in course.sections %}
+  <li>{{ section.title }}</li>
+{% endfor %}
+</ul>

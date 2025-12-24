@@ -1,0 +1,14 @@
+<div class="layout">
+  <aside>
+    {% for section in course.sections %}
+      <a href="{{ path('student_section', {id: section.id}) }}">
+        {{ section.title }}
+      </a>
+    {% endfor %}
+  </aside>
+
+  <main>
+    <iframe src="{{ asset('uploads/'~section.pdfPath) }}"></iframe>
+    <a href="{{ path('student_quiz', {id: section.quiz.id}) }}">Start Quiz</a>
+  </main>
+</div>

@@ -1,0 +1,26 @@
+
+
+{% block title %}Add Section{% endblock %}
+
+{% block body %}
+    {% include 'Dashboard/AdminDashboard.html.twig' %}
+
+    <div class="container mt-4">
+        <h1>Add Section to course: <strong>{{ course.title }}</strong></h1>
+
+        {{ form_start(form) }}
+            {{ form_row(form.title) }}
+            {{ form_row(form.position) }}
+            {{ form_row(form.pdf) }}
+
+            <button class="btn btn-primary mt-3">
+                ➕ Create Section
+            </button>
+        {{ form_end(form) }}
+
+        <br>
+        <a href="{{ path('admin_course_show', {id: course.id}) }}">
+            ⬅ Back to course
+        </a>
+    </div>
+{% endblock %}

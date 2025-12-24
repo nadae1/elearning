@@ -1,0 +1,35 @@
+{% include 'Dashboard/AdminDashboard.html.twig' %}
+{% block body %}
+<h1>{{ course.title }}</h1>
+
+<p>{{ course.description }}</p>
+
+<hr>
+
+<h2>Sections</h2>
+
+<a href="{{ path('admin_section_new', {courseId: course.id}) }}">
+    ➕ Add section
+</a>
+
+<ul>
+    {% for section in course.sections %}
+    <li>
+        <strong>{{ section.title }}</strong>
+
+        {% if section.pdfPath %}
+            <ul>
+                <li>
+                    <a href="{{ asset('uploads/' ~ section.pdfPath) }}" target="_blank">
+                        📄 Télécharger le PDF
+                    </a>
+                </li>
+            </ul>
+        {% else %}
+            <p><em>Aucun fichier pour cette section</em></p>
+        {% endif %}
+    </li>
+{% endfor %}
+
+</ul>
+{% endblock %}
