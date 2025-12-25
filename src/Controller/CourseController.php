@@ -32,4 +32,5 @@ class CourseController extends AbstractController
             'enrollment' => $enrollment
         ]);
     }
+    
 }

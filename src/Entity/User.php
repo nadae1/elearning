@@ -55,10 +55,13 @@ abstract class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(mappedBy: 'createdBy', targetEntity: Course::class)]
     protected Collection $coursesCreated;
 
+    #[ORM\OneToMany(mappedBy: 'createdBy', targetEntity: Course::class)]
+    private Collection $courses;
+
     public function __construct()
-{
-    $this->coursesCreated = new ArrayCollection();
-}
+    {
+        $this->coursesCreated = new ArrayCollection();
+    }
 
 
 
@@ -139,30 +142,33 @@ abstract class User implements UserInterface, PasswordAuthenticatedUserInterface
 
 
     /**
- * @return Collection<int, Course>
- */
-public function getCoursesCreated(): Collection
-{
-    return $this->coursesCreated;
-}
-
-public function addCourseCreated(Course $course): static
-{
-    if (!$this->coursesCreated->contains($course)) {
-        $this->coursesCreated->add($course);
-        $course->setCreatedBy($this);
+     * @return Collection<int, Course>
+     */
+    public function getCoursesCreated(): Collection
+    {
+        return $this->coursesCreated;
     }
-    return $this;
-}
 
-public function removeCourseCreated(Course $course): static
-{
-    if ($this->coursesCreated->removeElement($course)) {
-        if ($course->getCreatedBy() === $this) {
-            $course->setCreatedBy(null);
+    public function addCourseCreated(Course $course): static
+    {
+        if (!$this->coursesCreated->contains($course)) {
+            $this->coursesCreated->add($course);
+            $course->setCreatedBy($this);
         }
+        return $this;
     }
-    return $this;
-}
 
+    public function removeCourseCreated(Course $course): static
+    {
+        if ($this->coursesCreated->removeElement($course)) {
+            if ($course->getCreatedBy() === $this) {
+                $course->setCreatedBy(null);
+            }
+        }
+        return $this;
+    }
+    public function getCourses(): Collection
+    {
+        return $this->courses;
+    }
 }

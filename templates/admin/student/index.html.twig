@@ -1,0 +1,48 @@
+{% block title %}Students{% endblock %}
+{% include 'Dashboard/AdminDashboard.html.twig' %}
+
+{% block body %}
+<h1>Students</h1>
+
+{% for message in app.flashes('success') %}
+    <div class="alert alert-success">{{ message }}</div>
+{% endfor %}
+{% for message in app.flashes('error') %}
+    <div class="alert alert-danger">{{ message }}</div>
+{% endfor %}
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Level</th>
+            <th>Courses</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for student in students %}
+            <tr>
+                <td>{{ student.firstName }} {{ student.lastName }}</td>
+                <td>{{ student.email }}</td>
+                <td>{{ student.level }}</td>
+                <td>
+                    {% if student.courses|length > 0 %}
+                        {% for course in student.courses %}
+                            <span class="badge bg-primary">{{ course.title }}</span>
+                        {% endfor %}
+                    {% else %}
+                        No courses subscribed
+                    {% endif %}
+                </td>
+                <td>
+                    <form method="post" action="{{ path('admin_student_delete', {'id': student.id}) }}">
+                        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

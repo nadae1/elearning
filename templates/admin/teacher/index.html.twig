@@ -1,0 +1,47 @@
+{% include 'Dashboard/AdminDashboard.html.twig' %}
+
+{% block title %}Teachers{% endblock %}
+
+{% block body %}
+<h1>Teachers</h1>
+
+{% for message in app.flashes('success') %}
+    <div class="alert alert-success">{{ message }}</div>
+{% endfor %}
+{% for message in app.flashes('error') %}
+    <div class="alert alert-danger">{{ message }}</div>
+{% endfor %}
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Teacher</th>
+            <th>Speciality</th>
+            <th>Courses</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for teacher in teachers %}
+            <tr>
+                <td>{{ teacher.firstName }} {{ teacher.lastName }}</td>
+                <td>{{ teacher.speciality }}</td>
+                <td>
+                    {% set courses = teacherCourses[teacher.id] %}
+                    {% if courses %}
+                        {% for course in courses %}
+                            <span class="badge bg-primary">
+                                {{ course.title }}
+                                <form method="post" action="{{ path('teacher_remove_course', {'teacherId': teacher.id, 'courseId': course.id}) }}" style="display:inline;">
+                                    <button type="submit" class="btn btn-sm btn-danger">x</button>
+                                </form>
+                            </span>
+                        {% endfor %}
+                    {% else %}
+                        No courses assigned
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

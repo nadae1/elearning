@@ -1,0 +1,51 @@
+
+
+{% block title %}Annonces{% endblock %}
+{% include 'Dashboard/AdminDashboard.html.twig' %}
+
+
+{% block body %}
+<h1>Liste des annonces</h1>
+
+<a href="{{ path('admin_announcement_new') }}" class="btn btn-primary mb-3">Make Announce</a>
+
+{% for message in app.flashes('success') %}
+    <div class="alert alert-success">{{ message }}</div>
+{% endfor %}
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Titre</th>
+            <th>Contenu</th>
+            <th>Image</th>
+            <th>Publié par</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for announcement in announcements %}
+            <tr>
+                <td>{{ announcement.title }}</td>
+                <td>{{ announcement.content }}</td>
+                <td>
+                    {% if announcement.image %}
+                        <img src="{{ asset('uploads/announcements/' ~ announcement.image) }}" width="100">
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </td>
+                <td>{{ announcement.createdBy.firstName }} {{ announcement.createdBy.lastName }}</td>
+                <td>{{ announcement.createdAt|date('d/m/Y H:i') }}</td>
+                <td>
+                    <a href="{{ path('admin_announcement_edit', {'id': announcement.id}) }}" class="btn btn-sm btn-warning">Edit</a>
+                    <form method="post" action="{{ path('admin_announcement_delete', {'id': announcement.id}) }}" style="display:inline;">
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
