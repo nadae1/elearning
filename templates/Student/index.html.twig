@@ -1,20 +1,238 @@
-{% extends 'base.html.twig' %}
-
-{% block title %}Hello StudentController!{% endblock %}
-
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/student.css') }}">
 
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
+    {% include 'Dashboard/StudentDashboard.html.twig' %}
 
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>C:/Users/Nada Bourcheda/Documents/elearning/src/Controller/StudentController.php</code></li>
-        <li>Your template at <code>C:/Users/Nada Bourcheda/Documents/elearning/templates/student/index.html.twig</code></li>
-    </ul>
-</div>
+    <div class="with-admin-navbar container mt-3 student-home">
+
+        {# INTRO + ANNONCES / NEWS TECH #}
+        <div class="row g-3 mb-3">
+            <div class="col-lg-8">
+                <div class="content">
+                    <h2 class="mb-2">Bienvenue, étudiant</h2>
+                    <p class="text-muted mb-3">
+                        Retrouve ici les dernières annonces, promotions de cours et actualités du monde technologique.
+                    </p>
+
+                    <h5 class="mb-2">Dernières annonces</h5>
+                    <ul class="list-unstyled mb-0">
+                        {% for announcement in announcements %}
+                            <li class="mb-2">
+                                <strong>{{ announcement.title }}</strong>
+                                <span class="text-muted small">
+                                    — {{ announcement.createdAt|date('d/m/Y H:i') }}
+                                </span>
+                                <div>{{ announcement.content }}</div>
+                            </li>
+                        {% else %}
+                            <li class="text-muted">Aucune annonce pour le moment.</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="content">
+                    <h4 class="mb-2">Tech news</h4>
+                    <ul class="list-unstyled mb-0 small">
+                        <li>🛰 Nouvelle certification Cloud lancée cette semaine.</li>
+                        <li>🛡 Derniers frameworks de cybersécurité à surveiller.</li>
+                        <li>🤖 L’IA générative dans les réseaux & la sécurité.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        {# COURS PUBLIÉS PAR L’ADMIN + RECHERCHE #}
+        <div class="content mb-3">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                <h3 class="mb-0">Catalogue des cours</h3>
+                <input
+                    type="search"
+                    id="courseSearch"
+                    class="form-control"
+                    placeholder="Rechercher un cours (titre, description)..."
+                    style="max-width: 280px;"
+                >
+            </div>
+
+            <div class="courses-grid" id="coursesGrid">
+                {% for course in courses %}
+                    <article
+                        class="course-card student-course-card"
+                        data-title="{{ course.title|lower }}"
+                        data-description="{{ course.description|lower }}"
+                        data-course-id="{{ course.id }}"
+                        data-course-title="{{ course.title }}"
+                        data-course-price="{{ course.price ?? 49 }}"
+                    >
+                        <div class="card-media student-course-media">
+                            <span class="level-tag">{{ course.level|default('INTERMEDIATE') }}</span>
+                            <div class="play-button">▶</div>
+                        </div>
+
+                        <div class="card-content">
+                            <h4 class="mb-1">{{ course.title }}</h4>
+                            <p>
+                                {{ course.description|length > 120
+                                    ? course.description|slice(0,120) ~ '...'
+                                    : course.description
+                                }}
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <span class="text-muted small">
+                                    {{ course.hours ?? 10 }} hours
+                                </span>
+                                <button
+                                    type="button"
+                                    class="btn btn-sm btn-success subscribe-btn"
+                                >
+                                    Subscribe to course
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                {% else %}
+                    <p class="text-muted mb-0">Aucun cours publié pour le moment.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        {# OFFRES / PROMOS #}
+        <div class="row g-3 mb-3">
+            <div class="col-lg-8">
+                <div class="content">
+                    <h3 class="mb-2">Offres & promotions</h3>
+                    <ul class="mb-0">
+                        <li>🎁 3 cours gratuits pour les nouveaux inscrits.</li>
+                        <li>🔥 -30% sur les cours de programmation jusqu’à la fin du mois.</li>
+                        <li>💼 Pack Starter — 1 mois d’accès illimité.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="content">
+                    <h4 class="mb-2">Tâches à venir</h4>
+                    <ul class="mb-0 small">
+                        <li>Network Security Quiz — Due 15 Mar 2026</li>
+                        <li>CCNA Assignment — Due 20 Mar 2026</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2025 E-Learning Platform — Tous droits réservés</p>
+        </div>
+    </footer>
+
+    {# MODAL PAIEMENT / CONFIRMATION D’ABONNEMENT #}
+    <div class="modal fade" id="paymentModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Subscribe to course</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <p class="mb-2">
+                        Vous êtes sur le point de vous abonner au cours :
+                        <strong id="paymentCourseTitle"></strong>
+                    </p>
+                    <p class="text-muted mb-3">
+                        Prix : <span id="paymentCoursePrice"></span> TND
+                    </p>
+
+                    <div class="mb-3">
+                        <label class="form-label">Numéro de carte</label>
+                        <input type="text" class="form-control" placeholder="1234 5678 9012 3456">
+                    </div>
+                    <div class="mb-3 d-flex gap-2">
+                        <div class="flex-fill">
+                            <label class="form-label">Expiration</label>
+                            <input type="text" class="form-control" placeholder="MM/YY">
+                        </div>
+                        <div class="flex-fill">
+                            <label class="form-label">CVV</label>
+                            <input type="password" class="form-control" placeholder="***">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+                        Annuler
+                    </button>
+                    <button type="button"
+                            class="btn btn-success"
+                            id="confirmPaymentBtn">
+                        Payer & accéder au cours
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Recherche côté client
+        const searchInput = document.getElementById('courseSearch');
+        const courseCards = document.querySelectorAll('.student-course-card');
+
+        if (searchInput) {
+            searchInput.addEventListener('input', () => {
+                const query = searchInput.value.toLowerCase().trim();
+                courseCards.forEach(card => {
+                    const title = card.dataset.title;
+                    const desc = card.dataset.description;
+                    const match = title.includes(query) || desc.includes(query);
+                    card.style.display = match ? '' : 'none';
+                });
+            });
+        }
+
+        // Gestion modal paiement
+        const paymentModal = new bootstrap.Modal(document.getElementById('paymentModal'));
+        let selectedCourseId = null;
+
+        document.querySelectorAll('.subscribe-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const card = e.target.closest('.student-course-card');
+                selectedCourseId = card.dataset.courseId;
+                const title = card.dataset.courseTitle;
+                const price = card.dataset.coursePrice;
+
+                document.getElementById('paymentCourseTitle').textContent = title;
+                document.getElementById('paymentCoursePrice').textContent = price;
+
+                paymentModal.show();
+            });
+        });
+
+        // Simule la validation paiement et redirection vers la page du cours
+        document.getElementById('confirmPaymentBtn')
+            .addEventListener('click', () => {
+                if (!selectedCourseId) return;
+
+                // Ici côté back tu feras :
+                // - vérif paiement
+                // - créer inscription student->course
+                // - puis redirection vers page du cours
+                // Pour l’instant on fait juste une redirection simple :
+                window.location.href = "{{ path('student_course_show', {id: 0}) }}"
+                    .replace('0', selectedCourseId);
+            });
+    </script>
 {% endblock %}

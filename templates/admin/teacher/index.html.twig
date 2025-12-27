@@ -1,47 +1,63 @@
-{% include 'Dashboard/AdminDashboard.html.twig' %}
-
-{% block title %}Teachers{% endblock %}
-
 {% block body %}
-<h1>Teachers</h1>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 
-{% for message in app.flashes('success') %}
-    <div class="alert alert-success">{{ message }}</div>
-{% endfor %}
-{% for message in app.flashes('error') %}
-    <div class="alert alert-danger">{{ message }}</div>
-{% endfor %}
+    {% include 'Dashboard/AdminDashboard.html.twig' %}
 
-<table class="table table-bordered">
-    <thead>
-        <tr>
-            <th>Teacher</th>
-            <th>Speciality</th>
-            <th>Courses</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for teacher in teachers %}
-            <tr>
-                <td>{{ teacher.firstName }} {{ teacher.lastName }}</td>
-                <td>{{ teacher.speciality }}</td>
-                <td>
-                    {% set courses = teacherCourses[teacher.id] %}
-                    {% if courses %}
-                        {% for course in courses %}
-                            <span class="badge bg-primary">
-                                {{ course.title }}
-                                <form method="post" action="{{ path('teacher_remove_course', {'teacherId': teacher.id, 'courseId': course.id}) }}" style="display:inline;">
-                                    <button type="submit" class="btn btn-sm btn-danger">x</button>
-                                </form>
-                            </span>
+    <div class="with-admin-navbar container mt-3">
+        <div class="content">
+            <h1>Teachers</h1>
+
+            {% for message in app.flashes('success') %}
+                <div class="alert alert-success">{{ message }}</div>
+            {% endfor %}
+            {% for message in app.flashes('error') %}
+                <div class="alert alert-danger">{{ message }}</div>
+            {% endfor %}
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Teacher</th>
+                            <th>Speciality</th>
+                            <th>Courses</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for teacher in teachers %}
+                            <tr>
+                                <td class="fw-semibold">{{ teacher.firstName }} {{ teacher.lastName }}</td>
+                                <td>{{ teacher.speciality }}</td>
+                                <td>
+                                    {% set courses = teacherCourses[teacher.id] %}
+                                    {% if courses %}
+                                        {% for course in courses %}
+                                            <span class="badge bg-primary mb-1">
+                                                {{ course.title }}
+                                                <form method="post"
+                                                      action="{{ path('teacher_remove_course', {
+                                                          teacherId: teacher.id,
+                                                          courseId: course.id
+                                                      }) }}"
+                                                      style="display:inline;">
+                                                    <button type="submit"
+                                                            class="btn btn-sm btn-danger ms-1">
+                                                        x
+                                                    </button>
+                                                </form>
+                                            </span>
+                                        {% endfor %}
+                                    {% else %}
+                                        <span class="text-muted">No courses assigned</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
                         {% endfor %}
-                    {% else %}
-                        No courses assigned
-                    {% endif %}
-                </td>
-            </tr>
-        {% endfor %}
-    </tbody>
-</table>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
 {% endblock %}

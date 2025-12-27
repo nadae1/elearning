@@ -1,14 +1,11 @@
 <?php
-
+// src/Repository/CourseRepository.php
 namespace App\Repository;
 
 use App\Entity\Course;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
-/**
- * @extends ServiceEntityRepository<Course>
- */
 class CourseRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
@@ -16,28 +13,24 @@ class CourseRepository extends ServiceEntityRepository
         parent::__construct($registry, Course::class);
     }
 
-//    /**
-//     * @return Course[] Returns an array of Course objects
-//     */
-//    public function findByExampleField($value): array
-//    {
-//        return $this->createQueryBuilder('c')
-//            ->andWhere('c.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->orderBy('c.id', 'ASC')
-//            ->setMaxResults(10)
-//            ->getQuery()
-//            ->getResult()
-//        ;
-//    }
+    /**
+     * Recherche les cours publiés par mots-clés (titre + description).
+     */
+   public function searchPublishedByKeyword(?string $keyword): array
+{
+    $qb = $this->createQueryBuilder('c')
+        ->andWhere('c.isPublished = :published')
+        ->setParameter('published', true)
+        ->orderBy('c.id', 'DESC'); // <-- AVANT: createdAt
 
-//    public function findOneBySomeField($value): ?Course
-//    {
-//        return $this->createQueryBuilder('c')
-//            ->andWhere('c.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->getQuery()
-//            ->getOneOrNullResult()
-//        ;
-//    }
+    if ($keyword) {
+        $qb
+            ->andWhere('LOWER(c.title) LIKE :kw OR LOWER(c.description) LIKE :kw')
+            ->setParameter('kw', '%' . mb_strtolower($keyword) . '%');
+    }
+
+    return $qb->getQuery()->getResult();
+}
+
+
 }

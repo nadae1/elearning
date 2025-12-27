@@ -1,212 +1,107 @@
 {% block body %}
-{% include 'Dashboard/AdminDashboard.html.twig' %}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 
-<style>
-/* ===== GRID ===== */
-.course-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    padding: 20px 0;
-}
+    {% include 'Dashboard/AdminDashboard.html.twig' %}
 
-/* ===== CARD ===== */
-.course-card {
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    background: #fff;
-    box-shadow: 0 4px 8px rgba(0,0,0,.1);
-    transition: transform .2s;
-    display: flex;
-    flex-direction: column;
-    cursor: pointer;
-}
-.course-card:hover {
-    transform: translateY(-5px);
-}
+    <div class="with-admin-navbar container mt-3">
 
-.card-media {
-    background: #3f51b5;
-    height: 150px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    position: relative;
-}
+        <h1>Admin – Courses</h1>
 
-.level-tag {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    background: #4CAF50;
-    padding: 4px 8px;
-    border-radius: 4px;
-    font-size: .8em;
-    font-weight: bold;
-}
+        <!-- CREATE COURSE BUTTON -->
+        <button id="openModal">➕ Create Course</button>
 
-.play-button {
-    font-size: 3em;
-}
+        <!-- MODAL -->
+        <div id="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Create Course</h2>
 
-.card-content {
-    padding: 15px;
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
-}
-
-.card-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-top: 1px solid #eee;
-    padding-top: 10px;
-    margin-top: auto;
-}
-
-.card-actions {
-    display: flex;
-    gap: 10px;
-}
-
-.edit-btn {
-    border: 1px solid #3f51b5;
-    color: #3f51b5;
-    padding: 5px 10px;
-    border-radius: 4px;
-    text-decoration: none;
-}
-
-.delete-btn {
-    background: #f44336;
-    color: white;
-    padding: 5px 10px;
-    border-radius: 4px;
-    border: none;
-    cursor: pointer;
-}
-
-/* ===== MODAL ===== */
-#modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,.4);
-    z-index: 1000;
-}
-
-.modal-content {
-    background: white;
-    width: 40%;
-    margin: 8% auto;
-    padding: 20px;
-    border-radius: 8px;
-    position: relative;
-}
-
-.close {
-    position: absolute;
-    top: 10px;
-    right: 15px;
-    font-size: 22px;
-    cursor: pointer;
-}
-</style>
-
-<h1>Admin – Courses</h1>
-
-<!-- ✅ CREATE COURSE BUTTON -->
-<button id="openModal">➕ Create Course</button>
-
-<!-- ✅ MODAL -->
-<div id="modal">
-    <div class="modal-content">
-        <span class="close">&times;</span>
-        <h2>Create Course</h2>
-
-        {{ form_start(form) }}
-            {{ form_widget(form) }}
-            <button type="submit">Create</button>
-        {{ form_end(form) }}
-    </div>
-</div>
-
-<!-- ===== COURSES ===== -->
-<div class="course-grid">
-{% for course in courses %}
-    <div class="course-card" data-url="{{ path('admin_course_show', { id: course.id }) }}">
-        <div class="card-media">
-            <span class="level-tag">{{ course.level|default('INTERMEDIATE') }}</span>
-            <div class="play-button">▶</div>
-        </div>
-
-        <div class="card-content">
-            <h2>{{ course.title }}</h2>
-            <p>
-                {{ course.description|length > 100
-                    ? course.description|slice(0,100) ~ '...'
-                    : course.description
-                }}
-            </p>
-
-            <div class="card-footer">
-                <span>⏱ {{ course.hours }} hours</span>
-
-                <div class="card-actions">
-                    <!-- EDIT -->
-                    <a
-                        href="{{ path('admin_course_edit', { id: course.id }) }}"
-                        class="edit-btn stop-click"
-                    >
-                        Edit
-                    </a>
-
-                    <!-- DELETE -->
-                    <form
-                        method="post"
-                        action="{{ path('admin_course_delete', { id: course.id }) }}"
-                        class="delete-form stop-click"
-                    >
-                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ course.id) }}">
-                        <button type="submit" class="delete-btn">Delete</button>
-                    </form>
-                </div>
+                {{ form_start(form) }}
+                    {{ form_widget(form) }}
+                    <button type="submit">Create</button>
+                {{ form_end(form) }}
             </div>
         </div>
+
+        <!-- COURSES GRID -->
+        <div class="course-grid">
+            {% for course in courses %}
+                <div class="course-card" data-url="{{ path('admin_course_show', { id: course.id }) }}">
+                    <div class="card-media">
+                        <span class="level-tag">{{ course.level|default('INTERMEDIATE') }}</span>
+                        <div class="play-button">▶</div>
+                    </div>
+
+                    <div class="card-content">
+                        <h2>{{ course.title }}</h2>
+                        <p>
+                            {{ course.description|length > 100
+                                ? course.description|slice(0,100) ~ '...'
+                                : course.description
+                            }}
+                        </p>
+
+                        <div class="card-footer">
+                            <span>⏱ {{ course.hours }} hours</span>
+
+                            <div class="card-actions">
+                                <a
+                                    href="{{ path('admin_course_edit', { id: course.id }) }}"
+                                    class="edit-btn stop-click"
+                                >
+                                    Edit
+                                </a>
+
+                                <form
+                                    method="post"
+                                    action="{{ path('admin_course_delete', { id: course.id }) }}"
+                                    class="delete-form stop-click"
+                                >
+                                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ course.id) }}">
+                                    <button type="submit" class="delete-btn">Delete</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
     </div>
-{% endfor %}
-</div>
 
-<script>
-// ===== CARD CLICK =====
-document.querySelectorAll('.course-card').forEach(card => {
-    card.addEventListener('click', () => {
-        window.location.href = card.dataset.url;
-    });
-});
+    <script>
+        // CARD CLICK
+        document.querySelectorAll('.course-card').forEach(card => {
+            card.addEventListener('click', () => {
+                window.location.href = card.dataset.url;
+            });
+        });
 
-// ===== STOP PROPAGATION =====
-document.querySelectorAll('.stop-click').forEach(el => {
-    el.addEventListener('click', e => e.stopPropagation());
-});
+        // STOP PROPAGATION
+        document.querySelectorAll('.stop-click').forEach(el => {
+            el.addEventListener('click', e => e.stopPropagation());
+        });
 
-// ===== DELETE CONFIRM =====
-document.querySelectorAll('.delete-form').forEach(form => {
-    form.addEventListener('submit', e => {
-        e.stopPropagation();
-        if (!confirm('Are you sure you want to delete this course?')) {
-            e.preventDefault();
+        // DELETE CONFIRM
+        document.querySelectorAll('.delete-form').forEach(form => {
+            form.addEventListener('submit', e => {
+                e.stopPropagation();
+                if (!confirm('Are you sure you want to delete this course?')) {
+                    e.preventDefault();
+                }
+            });
+        });
+
+        // MODAL
+        const modal = document.getElementById('modal');
+        const openModalBtn = document.getElementById('openModal');
+        const closeBtn = document.querySelector('.close');
+
+        if (openModalBtn && modal && closeBtn) {
+            openModalBtn.onclick = () => modal.style.display = 'block';
+            closeBtn.onclick = () => modal.style.display = 'none';
+            window.onclick = e => { if (e.target === modal) modal.style.display = 'none'; };
         }
-    });
-});
-
-// ===== MODAL =====
-const modal = document.getElementById('modal');
-document.getElementById('openModal').onclick = () => modal.style.display = 'block';
-document.querySelector('.close').onclick = () => modal.style.display = 'none';
-window.onclick = e => { if (e.target === modal) modal.style.display = 'none'; };
-</script>
-
+    </script>
 {% endblock %}

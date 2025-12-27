@@ -1,10 +1,20 @@
+{# sections.html.twig #}
+{% block body %}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 
-{% include 'Dashboard/AdminDashboard.html.twig' %}
-<h2>{{ course.title }}</h2>
-<a href="{{ path('admin_section_add',{id:course.id}) }}">➕ Add Section</a>
+    {% include 'Dashboard/AdminDashboard.html.twig' %}
 
-<ul>
-{% for section in course.sections %}
-  <li>{{ section.title }}</li>
-{% endfor %}
-</ul>
+    <div class="with-admin-navbar container mt-3">
+        <div class="content">
+            <h2>{{ course.title }}</h2>
+            <a href="{{ path('admin_section_add', { id: course.id }) }}">➕ Add Section</a>
+
+            <ul class="mt-3">
+                {% for section in course.sections %}
+                    <li>{{ section.title }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+{% endblock %}

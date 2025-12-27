@@ -171,4 +171,33 @@ abstract class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         return $this->courses;
     }
+
+
+
+
+    
+/**
+ * @ORM\ManyToMany(targetEntity=Course::class, inversedBy="students")
+ * @ORM\JoinTable(name="student_course")
+ */
+
+/**
+ * @return Collection|Course[]
+ */
+
+public function addCourse(Course $course): self
+{
+    if (!$this->courses->contains($course)) {
+        $this->courses[] = $course;
+    }
+
+    return $this;
+}
+
+public function removeCourse(Course $course): self
+{
+    $this->courses->removeElement($course);
+
+    return $this;
+}
 }

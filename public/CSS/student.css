@@ -1,0 +1,265 @@
+:root {
+  --primary: #4e73df;
+  --primary-dark: #224abe;
+  --primary-soft: #e3e7ff;
+  --accent: #16a34a;
+  --bg-body: #f5f6fa;
+  --bg-card: #ffffff;
+  --text-main: #1f2933;
+  --text-muted: #6b7280;
+  --radius: 0.9rem;
+  --shadow-soft: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+/* BODY GÉNÉRAL (au cas où) */
+body {
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Layout principal étudiant */
+.student-main.container {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(260px, 1.4fr);
+  gap: 24px;
+  margin-top: 90px; /* pour éviter la navbar fixe si tu réutilises la même logique */
+}
+
+/* Intro */
+.student-intro {
+  margin-bottom: 18px;
+}
+
+.student-intro h2 {
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.student-intro p {
+  color: var(--text-muted);
+  margin-bottom: 0;
+}
+
+/* Section cours */
+.student-courses {
+  background-color: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 18px 18px 20px;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 18px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.section-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.section-header input[type="search"] {
+  max-width: 260px;
+  width: 100%;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.section-header input[type="search"]:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
+}
+
+/* Grid des cours */
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.course-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-card);
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+  cursor: pointer;
+}
+
+.course-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
+}
+
+.course-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+}
+
+.course-meta {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.course-meta .badge {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: var(--primary-soft);
+  color: var(--primary-dark);
+}
+
+.course-meta h4 {
+  margin: 4px 0 2px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.course-meta p {
+  font-size: 0.87rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.course-footer {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Offres / promotions */
+.offers {
+  margin-top: 8px;
+  background-color: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-soft);
+}
+
+.offers h3 {
+  font-size: 1.05rem;
+  margin-bottom: 10px;
+}
+
+.offers ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.offers li {
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+/* Sidebar étudiant */
+.student-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.student-sidebar .card {
+  background-color: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  padding: 16px 18px;
+  border: none;
+}
+
+.student-sidebar .card h4 {
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.student-sidebar .card ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.student-sidebar .card li {
+  font-size: 0.88rem;
+  margin-bottom: 6px;
+}
+
+/* Footer */
+.site-footer {
+  margin-top: 32px;
+  padding: 18px 0;
+  background-color: #111827;
+  color: #9ca3af;
+  font-size: 0.85rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .student-main.container {
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1.3fr);
+    margin-top: 80px;
+  }
+}
+
+@media (max-width: 768px) {
+  .student-main.container {
+    grid-template-columns: 1fr;
+  }
+
+  .student-sidebar {
+    order: -1;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .section-header input[type="search"] {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .course-card img {
+    height: 140px;
+  }
+}
+
+.student-home .content {
+  margin-bottom: 8px;
+}
+
+/* grid des cours étudiants déjà alignée sur app.css (.course-card, .card-media, etc.) */
+.student-course-media {
+  height: 140px;
+}
+
+/* adaption responsive de la zone student-home */
+@media (max-width: 768px) {
+  .student-home {
+    margin-top: 80px;
+  }
+}
+

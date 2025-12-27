@@ -1,0 +1,440 @@
+/* ========= VARIABLES GLOBALES ========= */
+:root {
+  --primary: #4e73df;
+  --primary-dark: #224abe;
+  --primary-soft: #e3e7ff;
+  --accent: #16a34a;
+  --danger: #f44336;
+  --bg-body: #f5f6fa;
+  --bg-card: #ffffff;
+  --text-main: #1f2933;
+  --text-muted: #6b7280;
+  --radius: 0.75rem;
+  --shadow-soft: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+/* ========= RESET SIMPLE ========= */
+body {
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* ========= HOME / LANDING ========= */
+.hero {
+  background: linear-gradient(to right, var(--primary), var(--primary-dark));
+  color: #ffffff;
+  padding: 110px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top left, rgba(255,255,255,0.15), transparent 60%),
+              radial-gradient(circle at bottom right, rgba(15,23,42,0.3), transparent 55%);
+  opacity: 0.8;
+}
+
+.hero > * {
+  position: relative;
+}
+
+.hero .display-4 {
+  letter-spacing: 0.03em;
+}
+
+.hero .lead {
+  max-width: 640px;
+  margin: 1rem auto 0;
+  color: rgba(255,255,255,0.9);
+}
+
+.hero .btn-lg {
+  padding-inline: 2.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.hero .btn-light {
+  color: var(--primary-dark);
+}
+
+.hero .btn-outline-light:hover {
+  color: var(--primary);
+  background-color: #ffffff;
+}
+
+/* ========= SECTIONS GÉNÉRIQUES ========= */
+section.container {
+  background-color: transparent;
+}
+
+section.container h2 {
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  position: relative;
+  display: inline-block;
+}
+
+section.container h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 60%;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+}
+
+/* Services */
+.service-icon {
+  font-size: 2.6rem;
+  color: var(--primary);
+}
+
+.service-icon + h5 {
+  margin-top: 0.75rem;
+  font-weight: 600;
+}
+
+section .list-group-item {
+  border: none;
+  margin-bottom: 0.4rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(15,23,42,0.06);
+}
+
+/* Partenaires */
+section .row.text-center img {
+  filter: grayscale(0.1);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+section .row.text-center img:hover {
+  transform: translateY(-4px) scale(1.03);
+  filter: grayscale(0);
+}
+
+/* Footer */
+footer {
+  background: #111827;
+  color: #9ca3af;
+  padding: 24px;
+  margin-top: 60px;
+  font-size: 0.9rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* ========= NAVBAR ADMIN TOP ========= */
+.admin-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #0f172a;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  z-index: 50;
+  box-shadow: 0 6px 18px rgba(15,23,42,0.45);
+}
+
+.admin-navbar a {
+  color: #e5e7eb;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 999px;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.admin-navbar a:hover {
+  background: rgba(148,163,184,0.25);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.admin-navbar a.active {
+  background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+  color: #ffffff;
+}
+
+/* Conteneur pour éviter que le contenu passe sous la navbar fixe */
+.with-admin-navbar {
+  padding-top: 70px;
+}
+
+/* ========= CARTES / BLOCS GÉNÉRAUX ========= */
+.content,
+.dashboard-card {
+  background-color: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-soft);
+}
+
+.content h1 {
+  margin-bottom: 0.4rem;
+}
+
+/* ========= ADMIN COURSES GRID ========= */
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  padding: 10px 0 5px;
+}
+
+.course-card {
+  border-radius: var(--radius);
+  background: #ffffff;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.course-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(15,23,42,0.16);
+}
+
+.card-media {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  position: relative;
+}
+
+.level-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--accent);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.play-button {
+  font-size: 2.8rem;
+  opacity: 0.9;
+}
+
+.card-content {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.card-content h2 {
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+
+.card-content p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #e5e7eb;
+  padding-top: 10px;
+  margin-top: 10px;
+  font-size: 0.85rem;
+}
+
+.card-footer span {
+  color: var(--text-muted);
+}
+
+/* ========= BOUTONS / ACTIONS ========= */
+.card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-btn,
+.delete-btn,
+#openModal,
+.btn-submit,
+button[type="submit"],
+a.btn-link {
+  font-size: 0.9rem;
+  border-radius: 999px;
+  padding: 6px 14px;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+}
+
+.edit-btn {
+  border: 1px solid var(--primary);
+  background-color: #ffffff;
+  color: var(--primary);
+}
+
+.edit-btn:hover {
+  background-color: var(--primary-soft);
+  box-shadow: 0 6px 15px rgba(79,70,229,0.24);
+}
+
+.delete-btn {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+.delete-btn:hover {
+  background: #d62828;
+  box-shadow: 0 6px 14px rgba(220,38,38,0.32);
+}
+
+#openModal {
+  background: var(--primary);
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+#openModal:hover {
+  background: var(--primary-dark);
+  box-shadow: 0 8px 20px rgba(37,99,235,0.4);
+}
+
+/* Bouton principal générique */
+.btn-submit,
+button[type="submit"] {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.btn-submit:hover,
+button[type="submit"]:hover {
+  background: #15803d;
+  box-shadow: 0 8px 18px rgba(22,163,74,0.35);
+}
+
+/* Liens "Back" etc. */
+a[href*="Back"],
+a[href*="Retour"],
+a[href*="⬅"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a[href*="Back"]:hover,
+a[href*="Retour"]:hover,
+a[href*="⬅"]:hover {
+  text-decoration: underline;
+}
+
+/* ========= MODAL CRÉATION COURS ========= */
+#modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15,23,42,0.45);
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal-content {
+  background: #ffffff;
+  width: min(480px, 100%);
+  margin: auto;
+  padding: 24px 22px;
+  border-radius: 1rem;
+  position: relative;
+  box-shadow: 0 20px 45px rgba(15,23,42,0.35);
+}
+
+.modal-content h2 {
+  margin-bottom: 1rem;
+}
+
+.modal-content button[type="submit"] {
+  margin-top: 10px;
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  font-size: 1.4rem;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+/* ========= FORMULAIRES ========= */
+form {
+  max-width: 720px;
+}
+
+h3 {
+  font-size: 1.05rem;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+hr {
+  margin: 1.1rem 0;
+  border-color: #e5e7eb;
+}
+
+/* Sections list / PDF */
+ul {
+  padding-left: 1.2rem;
+}
+
+/* ========= RESPONSIVE ========= */
+@media (max-width: 576px) {
+  .hero .display-4 {
+    font-size: 1.9rem;
+  }
+
+  .hero .btn-lg {
+    width: 100%;
+    margin-bottom: 0.75rem;
+  }
+
+  .modal-content {
+    padding-inline: 16px;
+  }
+
+  .admin-navbar {
+    justify-content: flex-start;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}

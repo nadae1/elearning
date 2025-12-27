@@ -23,6 +23,8 @@ private Collection $sections;
     public function __construct()
 {
     $this->sections = new ArrayCollection();
+        $this->students = new ArrayCollection();
+
 }
 
 
@@ -143,6 +145,41 @@ public function removeSection(Section $section): self
         if ($section->getCourse() === $this) {
             $section->setCourse(null);
         }
+    }
+
+    return $this;
+}
+
+
+
+/**
+ * @ORM\ManyToMany(targetEntity=User::class, mappedBy="courses")
+ */
+private Collection $students;
+
+
+/**
+ * @return Collection|User[]
+ */
+public function getStudents(): Collection
+{
+    return $this->students;
+}
+
+public function addStudent(User $student): self
+{
+    if (!$this->students->contains($student)) {
+        $this->students[] = $student;
+        $student->addCourse($this);
+    }
+
+    return $this;
+}
+
+public function removeStudent(User $student): self
+{
+    if ($this->students->removeElement($student)) {
+        $student->removeCourse($this);
     }
 
     return $this;
