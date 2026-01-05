@@ -2,12 +2,43 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     <link rel="stylesheet" href="{{ asset('css/student.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 
     {% include 'Dashboard/StudentDashboard.html.twig' %}
 
     <div class="with-admin-navbar container mt-3 student-home">
         <div class="content">
-            <h2 class="mb-1">{{ course.title }}</h2>
+            {# Titre + icône coeur #}
+            <h2 class="mb-1 d-flex align-items-center">
+                <span class="me-2">{{ course.title }}</span>
+
+                {% if app.user %}
+                    {% if course in app.user.favoriteCourses %}
+                        {# Cours déjà en favoris : coeur plein rouge #}
+                        <form method="post"
+                              action="{{ path('student_course_favorite_remove', {id: course.id}) }}"
+                              class="d-inline">
+                            <button type="submit"
+                                    class="btn btn-link p-0 border-0 align-middle text-danger"
+                                    title="Retirer des favoris">
+                                <i class="bi bi-heart-fill" style="font-size: 1.4rem;"></i>
+                            </button>
+                        </form>
+                    {% else %}
+                        {# Pas encore en favoris : coeur vide blanc #}
+                        <form method="post"
+                              action="{{ path('student_course_favorite', {id: course.id}) }}"
+                              class="d-inline">
+                            <button type="submit"
+                                    class="btn btn-link p-0 border-0 align-middle text-white"
+                                    title="Ajouter aux favoris">
+                                <i class="bi bi-heart" style="font-size: 1.4rem;"></i>
+                            </button>
+                        </form>
+                    {% endif %}
+                {% endif %}
+            </h2>
+
             <p class="text-muted">
                 {{ course.hours ?? 10 }} hours — Niveau : {{ course.level|default('INTERMEDIATE') }}
             </p>
@@ -25,15 +56,18 @@
                 <p class="text-muted">Aucune section pour le moment.</p>
             {% endif %}
 
-            {# Bouton d'inscription => ouvre le modal de paiement #}
-            <button
-                type="button"
-                class="btn btn-success"
-                data-bs-toggle="modal"
-                data-bs-target="#subscribeModal"
-            >
-                S'inscrire à ce cours
-            </button>
+            {# Bouton d'inscription => affiché uniquement si l'étudiant n'est PAS inscrit #}
+            {% if app.user and course not in app.user.courses %}
+                <button
+                    type="button"
+                    class="btn btn-success me-2"
+                    data-bs-toggle="modal"
+                    data-bs-target="#subscribeModal"
+                >
+                    S'inscrire à ce cours
+                </button>
+        
+            {% endif %}
         </div>
     </div>
 

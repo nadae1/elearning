@@ -27,6 +27,10 @@ use App\Entity\Course;
 
 abstract class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
+    #[ORM\ManyToMany(targetEntity: Course::class)]
+    #[ORM\JoinTable(name: 'student_favorite_course')]
+    private Collection $favoriteCourses;
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column(type: "integer")]
@@ -55,15 +59,106 @@ abstract class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(mappedBy: 'createdBy', targetEntity: Course::class)]
     protected Collection $coursesCreated;
 
-    #[ORM\OneToMany(mappedBy: 'createdBy', targetEntity: Course::class)]
-    private Collection $courses;
+    #[ORM\ManyToMany(targetEntity: Course::class, inversedBy: 'students')]
+    #[ORM\JoinTable(name: 'student_course')]
+    protected Collection $courses;
+    #[ORM\ManyToMany(targetEntity: Course::class, mappedBy: 'assignedTeachers')]
+    private Collection $assignedCourses;
 
     public function __construct()
     {
         $this->coursesCreated = new ArrayCollection();
+        $this->courses = new ArrayCollection();
+        $this->favoriteCourses = new ArrayCollection();
+        $this->assignedCourses = new ArrayCollection();
+    }
+
+    /**
+     * @return Collection<int, Course>
+     */
+    public function getAssignedCourses(): Collection
+    {
+        return $this->assignedCourses;
+    }
+
+    /**
+     * @return Collection<int, Course>
+     */
+    public function getCoursesCreated(): Collection
+    {
+        return $this->coursesCreated;
+    }
+
+    public function addCourseCreated(Course $course): static
+    {
+        if (!$this->coursesCreated->contains($course)) {
+            $this->coursesCreated->add($course);
+            $course->setCreatedBy($this);
+        }
+        return $this;
+    }
+
+    public function removeCourseCreated(Course $course): static
+    {
+        if ($this->coursesCreated->removeElement($course)) {
+            if ($course->getCreatedBy() === $this) {
+                $course->setCreatedBy(null);
+            }
+        }
+        return $this;
+    }
+
+    /**
+     * Cours auxquels l'utilisateur est INSCRIT
+     *
+     * @return Collection<int, Course>
+     */
+    public function getCourses(): Collection
+    {
+        return $this->courses;
+    }
+
+    public function addCourse(Course $course): self
+    {
+        if (!$this->courses->contains($course)) {
+            $this->courses[] = $course;
+        }
+
+        return $this;
+    }
+
+    public function removeCourse(Course $course): self
+    {
+        $this->courses->removeElement($course);
+
+        return $this;
     }
 
 
+
+    /**
+     * @return Collection<int, Course>
+     */
+    public function getFavoriteCourses(): Collection
+    {
+        return $this->favoriteCourses;
+    }
+
+    public function addFavoriteCourse(Course $course): self
+    {
+        if (!$this->favoriteCourses->contains($course)) {
+            $this->favoriteCourses[] = $course;
+        }
+
+        return $this;
+    }
+
+    public function removeFavoriteCourse(Course $course): self
+    {
+        $this->favoriteCourses->removeElement($course);
+
+        return $this;
+    }
 
     // --- getters & setters ---
     public function getId(): ?int
@@ -139,65 +234,4 @@ abstract class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->isVerified = $isVerified;
         return $this;
     }
-
-
-    /**
-     * @return Collection<int, Course>
-     */
-    public function getCoursesCreated(): Collection
-    {
-        return $this->coursesCreated;
-    }
-
-    public function addCourseCreated(Course $course): static
-    {
-        if (!$this->coursesCreated->contains($course)) {
-            $this->coursesCreated->add($course);
-            $course->setCreatedBy($this);
-        }
-        return $this;
-    }
-
-    public function removeCourseCreated(Course $course): static
-    {
-        if ($this->coursesCreated->removeElement($course)) {
-            if ($course->getCreatedBy() === $this) {
-                $course->setCreatedBy(null);
-            }
-        }
-        return $this;
-    }
-    public function getCourses(): Collection
-    {
-        return $this->courses;
-    }
-
-
-
-
-    
-/**
- * @ORM\ManyToMany(targetEntity=Course::class, inversedBy="students")
- * @ORM\JoinTable(name="student_course")
- */
-
-/**
- * @return Collection|Course[]
- */
-
-public function addCourse(Course $course): self
-{
-    if (!$this->courses->contains($course)) {
-        $this->courses[] = $course;
-    }
-
-    return $this;
-}
-
-public function removeCourse(Course $course): self
-{
-    $this->courses->removeElement($course);
-
-    return $this;
-}
 }

@@ -1,47 +1,8 @@
- <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f5f6fa;
-        }
-
-        .navbar {
-            width: 100%;
-            background: #2c3e50;
-            padding: 15px 0;
-            display: flex;
-            justify-content: center;
-            gap: 40px;
-            position: fixed;
-            top: 0;
-            left: 0;
-            z-index: 10;
-        }
-
-        .navbar a {
-            color: white;
-            text-decoration: none;
-            font-size: 17px;
-            font-weight: 600;
-            padding: 10px 15px;
-            border-radius: 6px;
-            transition: 0.3s;
-        }
-
-        .navbar a:hover {
-            background: #1abc9c;
-        }
-
-        .content {
-            padding: 100px 30px;
-        }
-    </style>
-
-<div class="navbar">
-    <a href="/teacher/courses">My Courses</a>
-    <a href="/teacher/modules">Modules</a>
-    <a href="/teacher/quiz">Quiz Manager</a>
-    <a href="/teacher/students">Students</a>
-    <a href="/teacher/announcements">Announcements</a>
+<div class="admin-navbar">
+    <a href="{{ path('teacher_my_courses') }}">My Courses</a>
+   {# <a href="{{ path('teacher_modules') }}">Modules</a> #}
+    {# <a href="{{ path('teacher_quiz') }}">Quiz Manager</a> #}
+    {# <a href="{{ path('teacher_students') }}">Students</a> #}
+    {# <a href="{{ path('teacher_announcements') }}">Announcements</a> #}
     <a href="/logout">Logout</a>
 </div>

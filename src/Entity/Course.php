@@ -13,19 +13,33 @@ use Doctrine\Common\Collections\Collection;
 class Course
 {
     #[ORM\OneToMany(mappedBy: 'course', targetEntity: Section::class, orphanRemoval: true)]
-private Collection $sections;
+    private Collection $sections;
 
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
     private ?int $id = null;
 
-    public function __construct()
-{
-    $this->sections = new ArrayCollection();
-        $this->students = new ArrayCollection();
+    #[ORM\ManyToMany(targetEntity: User::class, mappedBy: 'courses')]
+    private Collection $students;
 
-}
+    #[ORM\ManyToMany(targetEntity: User::class, inversedBy: 'assignedCourses')]
+    #[ORM\JoinTable(name: 'course_teacher')]
+    private Collection $assignedTeachers;
+
+    
+#[ORM\OneToMany(mappedBy: 'course', targetEntity: Quiz::class, cascade: ['remove'])]
+private Collection $quizzes;
+
+
+    public function __construct()
+    {
+        $this->sections = new ArrayCollection();
+        $this->students = new ArrayCollection();
+         $this->assignedTeachers = new ArrayCollection();
+             $this->quizzes = new ArrayCollection();
+
+    }
 
 
     #[ORM\Column(length: 255)]
@@ -122,69 +136,92 @@ private Collection $sections;
     }
 
     /**
- * @return Collection<int, Section>
- */
-public function getSections(): Collection
-{
-    return $this->sections;
-}
-
-public function addSection(Section $section): self
-{
-    if (!$this->sections->contains($section)) {
-        $this->sections->add($section);
-        $section->setCourse($this);
+     * @return Collection<int, Section>
+     */
+    public function getSections(): Collection
+    {
+        return $this->sections;
     }
 
-    return $this;
-}
-
-public function removeSection(Section $section): self
-{
-    if ($this->sections->removeElement($section)) {
-        if ($section->getCourse() === $this) {
-            $section->setCourse(null);
+    public function addSection(Section $section): self
+    {
+        if (!$this->sections->contains($section)) {
+            $this->sections->add($section);
+            $section->setCourse($this);
         }
+
+        return $this;
     }
 
-    return $this;
-}
+    public function removeSection(Section $section): self
+    {
+        if ($this->sections->removeElement($section)) {
+            if ($section->getCourse() === $this) {
+                $section->setCourse(null);
+            }
+        }
 
-
-
-/**
- * @ORM\ManyToMany(targetEntity=User::class, mappedBy="courses")
- */
-private Collection $students;
-
-
-/**
- * @return Collection|User[]
- */
-public function getStudents(): Collection
-{
-    return $this->students;
-}
-
-public function addStudent(User $student): self
-{
-    if (!$this->students->contains($student)) {
-        $this->students[] = $student;
-        $student->addCourse($this);
+        return $this;
     }
 
-    return $this;
-}
 
-public function removeStudent(User $student): self
-{
-    if ($this->students->removeElement($student)) {
-        $student->removeCourse($this);
+    /**
+     * @return Collection<int, User>
+     */
+    public function getStudents(): Collection
+    {
+        return $this->students;
     }
 
-    return $this;
+    public function addStudent(User $student): self
+    {
+        if (!$this->students->contains($student)) {
+            $this->students[] = $student;
+            $student->addCourse($this);
+        }
+
+        return $this;
+    }
+
+    public function removeStudent(User $student): self
+    {
+        if ($this->students->removeElement($student)) {
+            $student->removeCourse($this);
+        }
+
+        return $this;
+    }
+
+
+
+     /**
+     * @return Collection<int, User>
+     */
+    public function getAssignedTeachers(): Collection
+    {
+        return $this->assignedTeachers;
+    }
+
+    public function addAssignedTeacher(User $teacher): self
+    {
+        if (!$this->assignedTeachers->contains($teacher)) {
+            $this->assignedTeachers[] = $teacher;
+        }
+
+        return $this;
+    }
+
+    public function removeAssignedTeacher(User $teacher): self
+    {
+        $this->assignedTeachers->removeElement($teacher);
+
+        return $this;
+    }
+
+/** @return Collection<int, Quiz> */
+public function getQuizzes(): Collection
+{
+    return $this->quizzes;
 }
-
-
 
 }
